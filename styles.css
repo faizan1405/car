@@ -3345,3 +3345,94 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================
+   PREMIUM ANIMATIONS & MICRO-INTERACTIONS (2026 UPGRADE)
+   ========================================================= */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: pageFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth Scroll-Reveal Classes */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium Glass Card Lift & Rim Glow */
+.service-card, .package-card, .gallery-card, .process-step, .feature-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease !important;
+}
+.service-card:hover, .package-card:hover, .gallery-card:hover, .feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 210, 255, 0.14);
+  border-color: rgba(0, 210, 255, 0.45) !important;
+}
+
+/* Button Sheen Effect */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+.btn-primary:hover::after {
+  left: 140%;
+}
+
+/* Active Nav Link */
+.nav-link.active {
+  color: #00d2ff !important;
+}
+.nav-link.active::after {
+  width: 100% !important;
+}
+
+/* Subpage Hero */
+.subpage-hero {
+  padding: 140px 0 70px;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 210, 255, 0.14), transparent 70%), #080a0f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+.subpage-hero .eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #00d2ff;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.subpage-hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.subpage-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}

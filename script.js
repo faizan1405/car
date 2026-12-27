@@ -734,3 +734,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+
+// =========================================================
+// PREMIUM SCROLL REVEAL & INTERACTION POLISH
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const revealTargets = document.querySelectorAll(
+    'section, .service-card, .package-card, .gallery-card, .process-step, .feature-card'
+  );
+  revealTargets.forEach((el) => el.classList.add('reveal-up'));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
+});
